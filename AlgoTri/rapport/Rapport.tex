@@ -1,0 +1,853 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{graphicx}  % Pour insérer des images
+\usepackage{geometry}   % Pour ajuster les marges
+\geometry{left=2cm, right=2cm, top=2cm, bottom=2cm}
+\usepackage{setspace}   % Pour l'espacement
+\usepackage{titling}    % Pour personnaliser la page de titre
+
+
+\documentclass{article}
+\usepackage[hidelinks]{hyperref}
+\usepackage[pdftex]{hyperref}
+\usepackage{amsmath}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+
+
+\begin{document}
+
+% Page de couverture
+\begin{titlepage}
+    \begin{center}
+        % Logo (agrandi)
+        \includegraphics[width=8cm]{logo.png} % Ajustez la taille selon vos besoins
+        \vspace{2cm}
+
+        % Titre du projet avec "Projet :"
+        {\Huge \textbf{Projet : Analyse des Algorithmes de Tri}} \\ 
+        \vspace{2cm}
+
+        {\large \textbf{Réalisé par :}} \\[0.5cm]
+        \begin{tabular}{l} % Alignement à gauche (l)
+            
+            {\large DJELLALI Khaled} \\
+            
+        
+        \end{tabular} \\[1cm]
+
+        % Encadrant
+        {\Large \textbf{Encadré par :}} \\
+        \vspace{0.5cm}
+        {\large Mr. Francois Rioult} \\
+        \vspace{2cm}
+
+        % Date
+        {\large Mars 2025}
+    \end{center}
+\end{titlepage}
+
+
+
+
+\begin{titlepage}
+    \centering
+    \vfill
+    \section*{Résumé}
+    Ce rapport présente une étude des performances des algorithmes de tri en fonction de différents paramètres, tels que le niveau de désordre, et la taille des données,la distribution des valeurs. Nous débutons par une introduction générale du projet, puis nous abordons ses objectifs et sa problématique.  
+    Ensuite, nous décrivons les fonctionnalités implémentées, notamment la génération de jeux de données et l’implémentation de plusieurs algorithmes de tri afin de comparer leur efficacité.  
+    Nous analysons ensuite les performances des algorithmes à travers différentes expérimentations, en mesurant le temps d’exécution, le nombre de comparaisons effectuées et d’autres critères pertinents.  
+    Enfin, nous concluons en résumant les résultats obtenus et en proposant des améliorations possibles pour optimiser ces algorithmes.
+    \vfill
+\end{titlepage}
+
+
+\newpage
+\section*{Sommaire}
+
+1. \textbf{Introduction} \dotfill 1 \\
+\hspace{1cm} Présentation du plan du rapport \\
+
+2. \textbf{Objectifs du projet} \dotfill 2 \\
+\hspace{1cm} 2.1 Problématique du projet \\
+\hspace{1cm} 2.2 Description des points-clés et des grandes étapes \\
+\hspace{1cm} 2.3 Description de travaux existants sur le même sujet \\
+
+3. \textbf{Fonctionnalités implémentées} \dotfill 3 \\
+\hspace{1cm} 3.1 Description des fonctionnalités \\
+\hspace{1cm} 3.2 Organisation du projet \\
+
+4. \textbf{Éléments techniques} \dotfill 4 \\
+\hspace{1cm} 4.1 Description des algorithmes \\
+\hspace{1cm} 4.2 Description des structures de données \\
+\hspace{1cm} 4.3 Description des données \\
+
+5. \textbf{Architecture du projet} \dotfill 7 \\
+\hspace{1cm} 5.1 Description des paquetages non standards utilisés \\
+\hspace{1cm} 5.2 Diagrammes des modules et des classes \\
+\hspace{1cm} 5.3 Chaînes de traitement \\
+
+6. \textbf{Expérimentations} \dotfill 9 \\
+\hspace{1cm} 6.1 Analyse en fonction de la taille \\
+\hspace{1cm} 6.2 Analyse en fonction du taux de désordre \\
+\hspace{1cm} 6.3 Analyse en fonction de l’entropie de Shannon \\
+
+7. \textbf{Conclusion} \dotfill 18 \\
+\hspace{1cm} 7.1 Récapitulatif des résultats \\
+\hspace{1cm} 7.2 Propositions d’améliorations \\
+
+\newpage
+
+
+\section{Introduction}
+
+Le tri des données est une opération essentielle en informatique, utilisée dans des domaines variés comme les bases de données et l’intelligence artificielle. Face à la diversité des algorithmes de tri existants, il est crucial d’évaluer leurs performances dans différentes conditions. En effet, leur efficacité ne dépend pas uniquement de leur complexité théorique, mais aussi de la structure des données et des critères spécifiques influençant leur exécution.
+
+Ce projet propose une étude approfondie des algorithmes de tri et de leurs performances dans différents contextes. À travers une approche expérimentale, nous chercherons à analyser les facteurs pouvant impacter leur efficacité et à comparer leurs comportements sur divers ensembles de données.
+
+\section*{Présentation du plan du rapport}
+
+Ce rapport est structuré de la manière suivante :
+
+\begin{itemize}
+    \item \textbf{Présentation des objectifs du projet} : Explication des buts de l'étude et des attentes.
+    \item \textbf{Méthodologie} : Détail des étapes de mise en œuvre et des choix techniques.
+    \item \textbf{Résultats expérimentaux et analyse} : Présentation des résultats obtenus et leur interprétation.
+    \item \textbf{Conclusion} : Résumé des résultats et perspectives d'amélioration.
+\end{itemize}
+\newpage
+\section{Objectifs du projet}
+
+\subsection{Problématique du projet}
+
+Les algorithmes de tri varient considérablement en fonction des données qu'ils traitent. Des éléments tels que la distribution des valeurs, la taille de la liste, le niveau de désordre et l'entropie de Shannon jouent un rôle crucial dans l'efficacité de ces algorithmes. Ainsi, il devient essentiel de comprendre comment ces facteurs influencent des critères comme le temps d'exécution, le nombre de comparaisons et l'accès à la mémoire.  
+
+\textbf{Comment la taille des données, le niveau de désordre et l'entropie de Shannon influencent-ils les performances des algorithmes de tri en termes de temps d'exécution, de nombre de comparaisons et d'accès en mémoire ?}  
+
+\subsection{Description des points-clés et des grandes étapes}
+
+Pour analyser les performances des algorithmes de tri en fonction de la distribution des données, de l'entropie, de la taille des données et du niveau de désordre, nous avons structuré notre projet en plusieurs étapes clés :
+
+\begin{itemize}
+    \item Implémentation de générateurs de données ordonnées  
+    \item Implémentation de cinq fonctions de désordre  
+    \item Implémentation de cinq algorithmes de tri  
+    \item Analyse des performances  
+\end{itemize}
+
+\subsection{Description de travaux existants sur le même sujet}
+
+De nombreux travaux ont analysé les performances des algorithmes de tri en fonction de divers critères :
+
+\begin{itemize}
+    \item \textbf{Analyse mathématique et algorithmique} : Donald Knuth, dans son ouvrage de référence \textit{The Art of Computer Programming}, propose une étude approfondie des algorithmes de tri sous un prisme mathématique et algorithmique. Il examine leur complexité, leur efficacité en fonction de la structure des données et leur comportement dans divers scénarios. Son travail constitue une base incontournable pour comparer les performances des algorithmes et mesurer l’impact du désordre des données.  
+
+    \item \textbf{Optimisation en fonction de l’entropie} : Des études, comme celles de Brodnik et al., ont exploité l’entropie de Shannon pour optimiser les algorithmes de tri, en analysant leur efficacité face à des ensembles de données présentant différents niveaux de désordre.  
+
+    \item \textbf{Mesure du désordre des séquences} : La distance de Kendall a été utilisée dans plusieurs recherches pour quantifier le niveau de désordre d’un ensemble de données, permettant ainsi une meilleure évaluation des performances des algorithmes de tri en fonction de la structure des séquences à trier.  
+\end{itemize}
+
+\newpage
+\section{Fonctionnalités implémentées}
+
+\subsection{Description des fonctionnalités}
+
+\begin{itemize}
+    \item \textbf{Génération de jeux de données variées :}  
+    \begin{itemize}
+        \item Création de jeux de données basés sur différentes distributions statistiques (uniforme, gaussienne, normale, exponentielle).
+    \end{itemize}
+
+    \item \textbf{Application de fonctions de désordre :}  
+\begin{itemize}
+    \item Application de fonctions spécifiques pour modifier le niveau de désordre des jeux de données générés.
+    \item Quantification de l'entropie de Shannon pour mesurer le degré de désorganisation des données.
+\end{itemize}
+
+
+
+
+
+
+    
+
+
+    \item \textbf{Tri des données avec différents algorithmes :}  
+    \begin{itemize}
+        \item Implémentation de cinq algorithmes de tri aux comportements variés (tri à bulles, tri par sélection, tri fusion, tri par tas, et tri par seaux).
+        \item Comparaison des performances des algorithmes sur des jeux de données avec divers niveaux de désordre.
+    \end{itemize}
+
+    \item \textbf{Faire des expérimentations :}  
+
+    \begin{itemize}
+        \item \textit{Expérimentations sur différents générateurs de données :}  
+        \begin{itemize}
+            \item Génération de différents jeux de données selon des distributions variées.
+            \item Application des fonctions de désordre pour simuler des niveaux variés de désorganisation des données.
+            \item Test des algorithmes de tri sur ces données désordonnées.
+        \end{itemize}
+
+        \item \textit{Analyse des performances :}  
+        \begin{itemize}
+            \item Mesure des performances des algorithmes à l'aide de trois indicateurs principaux:
+            \begin{itemize}
+                \item Le temps d'exécution.
+                \item Le nombre de comparaisons.
+                \item Le nombre d'accès mémoire.
+            \end{itemize}
+            \item Enregistrement des résultats dans des tableaux comparatifs permettant d'analyser et de comparer directement les algorithmes sous différents niveaux de désordre des données.
+        \end{itemize}
+
+        \item \textit{Visualisation des résultats :}  
+        \begin{itemize}
+            \item Génération de graphiques illustrant la variation des performances des algorithmes selon différents niveaux de désordre.
+            \item Création d'animations pour visualiser en temps réel le processus de tri et pour faciliter la compréhension de l'évolution des données pendant le tri.
+        \end{itemize}
+    \end{itemize}
+\end{itemize}
+
+\subsection{Organisation du projet}
+
+\begin{itemize}
+    \item \textbf{Georges Dosseh} : Fonctions du désordre, expérimentations
+    \item \textbf{Fazia Mehoun} : Implémentation des algorithmes de tri, rédaction du rapport.
+    \item \textbf{Zahra Mezine} : Générateurs de données ordonnées, rédaction du rapport
+    \item \textbf{Khaled Djelalli} : Entropie de Shannon, expérimentations.
+\end{itemize}
+
+\section{Éléments techniques}
+
+\subsection{Descriptions des algorithmes}
+
+\textbf{Tri fusion (Merge Sort) :}\\
+Le tri fusion est un algorithme de tri basé sur la technique de **diviser pour régner**. Il divise récursivement le tableau en deux sous-tableaux, les trie séparément, puis fusionne ces sous-tableaux triés pour former un tableau trié final. Cette approche permet d'obtenir une performance stable, même dans le pire des cas.\\
+
+\textbf{Complexité :}
+\begin{itemize}
+    \item Meilleur cas et cas moyen : $O(n \log n)$
+    \item Pire cas : $O(n \log n)$
+\end{itemize}
+
+
+\textbf{Tri par tas (Heap Sort) :}\\
+Le tri par tas transforme le tableau en un tas binaire, une structure arborescente où chaque parent est supérieur (ou inférieur) à ses enfants. Il extrait successivement l’élément maximal (ou minimal) et réorganise le tas jusqu’à obtenir un tableau trié.\\
+
+\textbf{Complexité :}
+\begin{itemize}
+    \item Meilleur cas et cas moyen : $O(n \log n)$
+    \item Pire cas : $O(n \log n)$
+\end{itemize}
+
+Cette méthode assure une complexité stable de $O(n \log n)$, indépendamment de l’ordre initial des données.
+
+\subsection{Descriptions des structures de données}
+
+Dans notre projet, nous utilisons principalement des tableaux comme structure de données pour stocker et manipuler les jeux de données générés. Un tableau est une structure de données linéaire où les éléments sont stockés de manière contiguë en mémoire et accessibles via un index.\\
+
+Les tableaux sont la structure de données idéale pour notre projet car :
+\begin{itemize}
+    \item \textbf{Accès rapide aux éléments :} L'accès à un élément via son index se fait en temps constant, $O(1)$.
+    \item \textbf{Simplicité d'utilisation :} Ils sont faciles à manipuler et compatibles avec tous les algorithmes de tri.
+    \item \textbf{Efficacité en mémoire :} Les tableaux sont stockés de manière continue en mémoire, ce qui réduit le gaspillage d’espace et facilite l’accès aux données.
+\end{itemize}
+\newpage
+\subsection{Description des données}
+
+Les données numériques utilisées pour tester les algorithmes de tri sont générées sous forme de nombres selon différentes distributions statistiques et manipulées par des fonctions de désordre.
+
+\textbf{Distributions des données :}
+\begin{itemize}
+    \item \textbf{Uniforme :} Les valeurs sont réparties de manière égale dans une plage donnée.
+    \item \textbf{gaussienne :} Les valeurs suivent une distribution en cloche, centrées autour de la moyenne.
+    \item \textbf{Exponentielle :} Les valeurs sont générées selon une loi exponentielle, avec une probabilité décroissante pour les grandes valeurs.    \item \textbf{normale :} Les valeurs sont générées sans suivre une distribution spécifique.
+\end{itemize}
+
+\textbf{Fonctions de désordre appliquées :}
+\begin{itemize}
+    \item \textbf{Désordre par taux :} Un pourcentage défini d'éléments de la liste est échangé de manière aléatoire.
+
+
+    \begin{algorithm}
+    \caption{Apply\_Disorder(Data, Disorder\_Level)}
+    \begin{algorithmic}
+        \State \textbf{Input:} Data, Disorder\_Level
+        \State Taille $\gets$ longueur(Data)
+        \State Nb\_Swaps $\gets$ $\lfloor$Disorder\_Level $\times$ Taille / 2$\rfloor$
+        \State Tab $\gets$ liste des indices de 0 à Taille-1
+        \For{$i = 1$ to Nb\_Swaps}
+            \If{Longueur(Tab) $<$ 2}
+                \State \textbf{break}
+            \EndIf
+            \State (i, j) $\gets$ indices aléatoires distincts de Tab
+            \State Échanger Data[i] et Data[j]
+            \State Supprimer i et j de Tab
+        \EndFor
+        \State \textbf{Return} Data
+    \end{algorithmic}
+\end{algorithm}
+\vspace{0.5 cm}
+  
+    
+    \item \textbf{Désordre sur les derniers éléments :} Seuls les derniers éléments de la liste sont perturbés.
+
+\begin{algorithm}
+    \caption{Apply\_Disorder\_Last(Data, Nb\_Elements)}
+    \begin{algorithmic}[1]
+        \State \textbf{Input:} Data, Nb\_Elements
+        \State Taille $\gets$ longueur(Data)
+        \If{Nb\_Elements $>$ Taille}
+            \State \textbf{Error:} Nombre d'éléments trop grand
+            \State \textbf{Return}
+        \EndIf
+        \State Start\_Index $\gets$ Taille - Nb\_Elements
+        \State Sub\_Data $\gets$ Data[Start\_Index:]
+        \State Apply\_Disorder(Sub\_Data, 1)
+        \State Remplacer Data[Start\_Index:] par Sub\_Data
+        \State \textbf{Return} Data
+    \end{algorithmic}
+\end{algorithm}
+\vspace{0.5 cm}
+
+    
+    \item \textbf{Désordre par bloc :} La liste est divisée en plusieurs blocs, et chaque bloc est mélangé indépendamment8\\
+    \begin{algorithm}
+    \caption{Apply\_Block\_Sorted(Data, Num\_Blocks)}
+    \begin{algorithmic}[1]
+        \State \textbf{Input:} Data, Num\_Blocks
+        \State Block\_Size $\gets$ longueur(Data) // Num\_Blocks
+        \State Reste $\gets$ longueur(Data) \% Num\_Blocks
+        \State Blocks $\gets$ []
+        \State Début $\gets$ 0
+        \For{$i = 0$ to Num\_Blocks - 1}
+            \State Fin $\gets$ Début + Block\_Size
+            \If{$i < Reste$}
+                \State Fin $\gets$ Fin + 1
+            \EndIf
+            \State Ajouter Data[Début:Fin] à Blocks
+            \State Début $\gets$ Fin
+        \EndFor
+        \For{chaque Block dans Blocks}
+            \State Trier Block
+        \EndFor
+        \State Mélanger(Blocks)
+        \State Résultat $\gets$ Concaténation de Blocks
+        \State \textbf{Return} Résultat
+    \end{algorithmic}
+\end{algorithm}
+\vspace{0.5 cm}
+
+
+
+
+
+    
+    \item \textbf{Désordre dans l'ordre inverse :} La liste est inversée, créant un désordre complet.
+
+
+\begin{algorithm}
+    \caption{Apply\_Inverse\_Sorted(Data)}
+    \begin{algorithmic}[1]
+        \State \textbf{Input:} Data
+        \State \textbf{Return} Data trié en ordre décroissant
+    \end{algorithmic}
+\end{algorithm}
+\vspace{0.5 cm}
+\item \textbf{Désordre selon l'entropie de Shannon :} .
+
+\begin{algorithm}
+    \caption{Generate\_List\_Shannon(N, K, H\_Target)}
+    \begin{algorithmic}[1]
+        \State \textbf{Input:} N, K, H\_Target
+        \Repeat
+            \State Probs $\gets$ Générer une distribution aléatoire de K symboles
+            \State Trier Probs en ordre décroissant
+            \State Entropie $\gets -\sum (p \times log_2(p))$ pour chaque $p > 0$
+        \Until{$|$Entropie - H\_Target$| \leq 0.01$}
+        \State Symboles $\gets$ Liste de 1 à K
+        \State Data $\gets$ Sélectionner N éléments parmi Symboles avec distribution Probs
+        \State \textbf{Return} Data, Entropie
+    \end{algorithmic}
+\end{algorithm}
+
+    
+\end{itemize}
+\newpage
+\section{Architecture du projet}
+
+\subsection{Description des paquetages non standards utilisés}
+Dans ce projet, nous avons utilisé plusieurs bibliothèques non standards afin de faciliter la génération des jeux de données, l’implémentation des algorithmes de tri et l’analyse des performances.
+
+\begin{itemize}
+    \item \textbf{NumPy} : utilisée principalement pour la génération des jeux de données en suivant différentes distributions statistiques (uniforme, normale, gaussienne, exponentielle) et pour la manipulation efficace des tableaux.
+    \item \textbf{Matplotlib} : utilisée pour afficher des graphiques permettant de visualiser l'exécution des algorithmes de tri et de comparer leurs performances.
+    \item \textbf{Pandas} : utilisée pour stocker, organiser et analyser les résultats des expérimentations sous forme de tableaux de données.
+\end{itemize}
+\subsection{Diagrammes des modules et des classes}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{diagrammeClasse.png} % Assurez-vous que le fichier est dans le bon dossier
+    \caption{Diagramme de classe du projet}
+    \label{fig:diagramme_classe}
+\end{figure}
+
+Le diagramme ci-dessus illustre l'architecture du projet en mettant en évidence les principales classes et leurs relations. 
+Il montre comment les données sont générées, modifiées par les fonctions de désordre, triées à l’aide des algorithmes implémentés et visualisées pour analyser leurs performances.
+
+\newpage
+Le diagramme ci-dessus présente l'architecture du projet en mettant en évidence les différents modules et leurs interactions. Il montre comment chaque module, responsable d'une tâche spécifique, communique avec les autres pour exécuter le flux global du projet.
+
+\begin{figure}[!t] 
+    \centering
+    \includegraphics[width=0.8\textwidth]{diagrammeModules.png}
+    \caption{Diagramme des modules du projet}
+    \label{fig:diagramme_classe}
+\end{figure}
+
+
+
+\subsection{Chaînes de traitement (comment les classes interagissent et pourquoi)} 
+\begin{itemize}
+    \item \textbf{Classe Générateur de données} : elle crée des ensembles de données ordonnées selon des distributions spécifiques (uniforme, normale, gaussienne, exponentielle). Ces données triées sont ensuite transmises à la classe de gestion du désordre.
+    \item \textbf{Désordre }: cette classe prend cette liste de données générées, puis y introduit du désordre (par exemple, en les mélangeant aléatoirement). Les données désordonnées sont ensuite prêtes à être envoyées à la classe Algorithmes de Tri.
+    \item \textbf{Classe Algorithmes de Tri} : une fois les données mélangées, la classe Algorithmes de Tri prend cette liste désordonnée et applique les différents algorithmes de tri. Elle renvoie ensuite les résultats triés.
+   
+
+     \bigskip  % Ajoute un espace plus grand avant la prochaine partie
+
+    \textbf{Pourquoi ces interactions ?} \\
+     Les interactions entre ces classes assurent une séparation claire des responsabilités, ce qui facilite l'organisation du code et sa maintenabilité.
+\end{itemize}
+
+\newpage
+\section{Expérimentations}    
+\subsection{ Analyse en fonction de la taille}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{tempsExec.jpg (3)} % Assurez-vous que le fichier est dans le bon dossier
+    \caption{temps d 'éxecution en fonction de la taille pour chaque algorithme}
+    \label{fig:TempsExecution (2).jpg}
+\end{figure}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Comparaison.jpg (5)} % Assurez-vous que le fichier est dans le bon dossier
+    \caption{comparaison en fonction de la taille pour chaque algorithme}
+    \label{fig:comparaison}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{accesMemoire.jpg (3) } % Assurez-vous que le fichier est dans le bon dossier
+    \caption{Acces Memoire en fonction de la taille pour chaque algorithme}
+    \label{fig:AccesMemoire}
+\end{figure}
+
+
+
+
+
+
+
+
+
+\newpage
+
+\begin{itemize}
+    \item \textbf{Temps d’exécution en fonction – Figure 3 }
+    \begin{itemize}
+        \item \textbf{Bubble Sort et Selection Sort}  
+
+    Ces deux algorithmes montrent une augmentation très rapide du temps d'exécution lorsque la taille des données augmente.  
+
+    Dès que la taille dépasse environ 2000 éléments, on observe une explosion du temps de traitement, les rendant inadaptés pour des entrées plus grandes.  
+
+    Entre les deux, \textbf{Bubble Sort} est légèrement plus lent que \textbf{Selection Sort}, ce qui est conforme aux observations classiques.  
+
+    \item \textbf{Heap Sort}  
+
+    La progression est bien plus modérée que pour \textbf{Bubble} et \textbf{Selection}.  
+
+    Même pour des tailles élevées, l'augmentation reste \textbf{progressive et linéaire}, ce qui le rend plus efficace sur des ensembles plus volumineux.  
+
+    \item \textbf{Merge Sort}  
+
+    Son temps d'exécution est également assez \textbf{linéaire}, mais légèrement inférieur à \textbf{Heap Sort}.  
+
+    La croissance est \textbf{régulière et maîtrisée}, ce qui montre qu'il gère bien l’augmentation de la taille des données.  
+
+    Il reste performant même pour de très grandes tailles (plusieurs milliers d’éléments).  
+
+    \item \textbf{Bucket Sort}  
+
+    C’est l’algorithme le plus \textbf{rapide} pour toutes les tailles observées.  
+
+    Sa courbe est \textbf{presque plate}, ce qui indique qu’il gère parfaitement l’augmentation de la taille des données.  
+
+    Son efficacité reste \textbf{constante} même pour les grandes tailles, contrairement aux autres méthodes.  
+\end{itemize}
+       
+    \end{itemize}     
+    \item \textbf{Nombre de comparaisons  – Figure 4} 
+      \begin{itemize}  
+         \item \textbf{Selection Sort et Bubble Sort}  \\
+         Ces deux algorithmes montrent une forte augmentation du nombre de comparaisons lorsque la taille des données augmente.  
+
+         À partir de 2000 éléments, le nombre de comparaisons devient très élevé et continue d'exploser pour des tailles plus grandes.  
+
+         Bubble Sort effectue légèrement plus de comparaisons que Selection Sort, ce qui confirme son inefficacité relative.  
+
+         \item \textbf{Heap Sort}  
+         La croissance du nombre de comparaisons est plus modérée que pour Bubble et Selection.  
+
+         Même pour des tailles importantes, l’augmentation reste progressive, sans montée brutale.  
+
+         Cela montre qu’il reste beaucoup plus efficace que Bubble et Selection Sort pour les grandes tailles.  
+
+         \item \textbf{Merge Sort}  
+         Le nombre de comparaisons suit une progression régulière et bien contrôlée.  
+
+         Il est légèrement inférieur à Heap Sort pour toutes les tailles observées.  
+
+         Il reste performant même pour des tailles très grandes (plusieurs milliers d’éléments).  
+
+         \item \textbf{Bucket Sort} \\ 
+         C’est l’algorithme le plus efficace en nombre de comparaisons.  
+
+         Sa courbe est presque plate, ce qui montre que l’augmentation de la taille des données n’a quasiment aucun impact sur le nombre de comparaisons.  
+
+         Contrairement aux autres méthodes, il maintient une efficacité constante, même sur les grandes tailles.  
+      \end{itemize}
+
+         
+
+
+\subsection{ Analyse en fonction de taux de désordre}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{tempsExecc.jpg} % Assurez-vous que le fichier est dans le bon dossier
+    \caption{temps d'exécution en fonction du taux de désordre pour chaque algorithme}
+    \label{fig:tempsExec.jpg}
+\end{figure}  
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Comparaison.jpg (2).png} % Assurez-vous que le fichier est dans le bon dossier
+    \caption{Comparaison en fonction du taux de désordre pour chaque algorithme}
+    \label{fig:Comparaison.jpg (3)}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{accesMemoire.jpg (2)} % Assurez-vous que le fichier est dans le bon dossier
+    \caption{acces mémoire en fonction du taux de désordre pour chaque algorithme}
+    \label{fig:accesMemoire.jpg (4)}
+\end{figure}
+
+
+
+
+
+
+
+\newpage
+\begin{itemize}
+    \item \textbf{Temps d'exécution – Figure 6}
+    \begin{itemize}
+        \item \textbf{1. Faible désordre (0 - 0.3)}
+        \begin{itemize}
+            \item \textbf{Bubble Sort} et \textbf{Selection Sort} ont un temps d'exécution relativement élevé dès le départ.
+            \item \textbf{Heap Sort}, \textbf{Merge Sort} et \textbf{Bucket Sort} sont bien plus rapides et stables.
+        \end{itemize}
+
+        \item \textbf{2. Désordre moyen (0.3 - 0.7)}
+        \begin{itemize}
+            \item \textbf{Bubble Sort} et \textbf{Selection Sort} continuent d’avoir un temps d'exécution élevé et en augmentation.
+            \item \textbf{Heap Sort} et \textbf{Merge Sort} restent performants avec peu de variations.
+            \item \textbf{Bucket Sort} demeure le plus rapide, avec un temps d'exécution minimal.
+        \end{itemize}
+
+        \item \textbf{3. Fort désordre (0.7 - 1.0)}
+        \begin{itemize}
+            \item \textbf{Bubble Sort} et \textbf{Selection Sort} ont le temps d’exécution le plus long, restant les moins efficaces.
+            \item \textbf{Heap Sort} et \textbf{Merge Sort} maintiennent un temps stable et compétitif.
+            \item \textbf{Bucket Sort} reste le plus performant, même avec un fort désordre.
+        \end{itemize}
+   
+    \item En résumé, \textbf{Bubble Sort} et \textbf{Selection Sort} sont inefficaces quelle que soit la structure des données. \textbf{Heap Sort}, \textbf{Merge Sort} et surtout \textbf{Bucket Sort} offrent de meilleures performances en exécution.
+    \end{itemize}
+\end{itemize}
+
+         \end{itemize}
+          \item \textbf{Nombre de comparaisons – Figure 7}
+           \begin{itemize}
+          \begin{itemize}
+    \item \textbf{Bubble Sort et Selection Sort}  
+    \begin{itemize}
+        \item Leur courbe est plate, ce qui signifie que le nombre de comparaisons reste constant quel que soit le taux de désordre.  
+        \item Ces algorithmes ne profitent pas d’un faible désordre : qu’un tableau soit presque trié ou totalement aléatoire, ils effectuent toujours un grand nombre de comparaisons.  
+        \item Ils ne sont pas sensibles au désordre et sont peu efficaces en général.  
+    \end{itemize}
+
+    \item \textbf{Heap Sort}  
+    \begin{itemize}
+        \item Le nombre de comparaisons augmente légèrement avec le taux de désordre.  
+        \item Heap Sort est modérément sensible au désordre, mais son efficacité reste assez stable.  
+    \end{itemize}
+
+    \item \textbf{Merge Sort}  
+    \begin{itemize}
+        \item La courbe est presque plate, ce qui montre que le nombre de comparaisons est indépendant du taux de désordre.  
+        \item Merge Sort est très fiable quel que soit l’état initial du tableau.  
+    \end{itemize}
+
+    \item \textbf{Bucket Sort}  
+    \begin{itemize}
+        \item Son nombre de comparaisons est très bas et ne varie presque pas avec le taux de désordre.  
+    \end{itemize}
+\end{itemize}
+           \item \textbf{Accès mémoire – Figure 8} 
+           \begin{itemize}
+    \item \textbf{Bubble Sort}  
+    \begin{itemize}
+        \item Le nombre d’accès à la mémoire est le plus élevé et augmente avec le taux de désordre.  
+        \item Cet algorithme effectue de nombreuses opérations inutiles, ce qui explique sa faible efficacité.  
+    \end{itemize}
+
+    \item \textbf{Selection Sort}  
+    \begin{itemize}
+        \item Son nombre d’accès à la mémoire reste constant quel que soit le taux de désordre.  
+        \item L’algorithme suit toujours le même schéma de sélection, indépendamment de l’ordre initial des éléments.  
+    \end{itemize}
+
+    \item \textbf{Heap Sort}  
+    \begin{itemize}
+        \item Il présente un faible nombre d’accès mémoire, stable sur toute la plage du taux de désordre.  
+        \item Son fonctionnement basé sur un tas optimise les écritures et lectures mémoire.  
+    \end{itemize}
+
+    \item \textbf{Merge Sort}  
+    \begin{itemize}
+        \item Le nombre d’accès mémoire est relativement faible et ne varie presque pas avec le taux de désordre.  
+        \item Sa structure récursive divise efficacement les données, minimisant les accès mémoire redondants.  
+    \end{itemize}
+
+    \item \textbf{Bucket Sort}  
+    \begin{itemize}
+        \item Il a le plus faible nombre d’accès mémoire.  
+        \item L’algorithme repose principalement sur des insertions directes dans les seaux, limitant les lectures et écritures inutiles.  
+    \end{itemize}
+\end{itemize}
+
+\textbf Bubble Sort est le moins performant en raison de ses nombreux accès mémoire, tandis que Bucket Sort est le plus efficace. Heap Sort et Merge Sort offrent un bon compromis avec une stabilité remarquable.
+        
+\end{itemize} 
+\newpage
+\subsection{Analyse en fonction de l'entropie de Shannon}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{tempsExec.jpg (2)}
+    \caption{Temps d'exécution en fonction de l'entropie de Shannon pour chaque algorithme}
+    \label{fig:entropieTemps}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Comparaison.jpg (4)}
+    \caption{Nombre de comparaisons en fonction de l'entropie de Shannon pour chaque algorithme}
+    \label{fig:entropieComparaison}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{accesMemoire.jpg (5)}
+    \caption{Accès mémoire en fonction de l'entropie de Shannon pour chaque algorithme}
+    \label{fig:entropieMemoire}
+\end{figure}
+
+\newpage
+
+\begin{itemize}
+    \item \textbf{Temps d'exécution — Figure 9}
+    \begin{itemize}
+    \item \textbf{Bubble Sort} : 
+    \begin{itemize}
+        \item Temps d'exécution le plus élevé parmi tous les algorithmes.
+        \item Son temps augmente avec l'entropie, ce qui indique une dépendance forte à l'ordre initial des données.
+    \end{itemize}
+    
+    \item \textbf{Selection Sort} : 
+    \begin{itemize}
+        \item Deuxième algorithme le plus lent.
+        \item Son temps d'exécution reste relativement stable, ce qui est logique puisqu'il effectue toujours le même nombre de comparaisons, indépendamment de l'entropie.
+    \end{itemize}
+
+    \item \textbf{Merge Sort} et \textbf{Bucket Sort} : 
+    \begin{itemize}
+        \item Ces deux algorithmes sont nettement plus rapides que Bubble et Selection Sort.
+        \item Leurs courbes sont quasiment superposées, ce qui suggère qu’ils ont des performances similaires et peu impactées par l'entropie.
+        \end{itemize}
+       \item \textbf {Heap Sort} \\Contrairement aux autres algorithmes, Heap Sort montre des variations
+irrégulières en fonction de l’entropie.
+    \end{itemize}
+
+    \item \textbf{Conclusion} : 
+    \begin{itemize}
+        \item Bubble Sort est clairement le moins efficace, surtout lorsque l'entropie augmente.
+        \item Selection Sort est également sous-optimal, bien que plus stable.
+        \item Heap Sort, Merge Sort et Bucket Sort sont les plus performants, et leur efficacité est peu affectée par l'entropie des données.
+    \end{itemize}
+\end{itemize}
+       
+
+    \item \textbf{Nombre de comparaisons — Figure 10}}
+    \begin{itemize}
+      
+    
+    \item \textbf{Bubble Sort et Selection Sort}
+    \begin{itemize}
+        \item Ces deux algorithmes effectuent un nombre de comparaisons \textbf{constant} quelle que soit l’entropie.
+        \item Cela signifie qu’ils ne sont \textbf{pas sensibles au désordre des données} : qu'elles soient presque triées ou totalement aléatoires, le nombre de comparaisons reste le même.
+    \end{itemize}
+
+    \item \textbf{Bucket Sort}
+    \begin{itemize}
+        \item Le nombre de comparaisons \textbf{diminue fortement} à mesure que l'entropie augmente.
+        \item Cela indique que Bucket Sort \textbf{est très efficace lorsque l’entropie est elevée} (les données sont presque triées).
+        \item Cependant, lorsque l’entropie est élevée, son efficacité baisse, bien qu’il reste meilleur que Bubble et Selection Sort.
+    \end{itemize}
+
+    \item \textbf{Merge Sort}
+    \begin{itemize}
+        \item L'algorithme garde un nombre de comparaisons \textbf{quasi stable} quelle que soit l’entropie.
+        \item Cela signifie qu'il \textbf{n'est pas affecté par le degré de désordre des données}.
+        \item Il offre donc des performances homogènes, que les données soient déjà bien organisées ou totalement aléatoires.
+    \end{itemize}
+
+    \item \textbf{Heap Sort}
+    \begin{itemize}
+        \item Contrairement aux autres algorithmes, \textbf{Heap Sort montre des variations irrégulières} en fonction de l’entropie.
+        \item Son nombre de comparaisons fluctue, indiquant qu’il peut être influencé par le niveau de désordre, mais de manière \textbf{moins prévisible}.
+    \end{itemize}
+
+ \item \textbf{conclusions}
+\begin{itemize}
+    \item \textbf{Bubble et Selection Sort sont insensibles à l’entropie} : Ils effectuent toujours le même nombre de comparaisons.
+    \item \textbf{Bucket Sort est le plus influencé par l’entropie} : Il est \textbf{très performant pour les faibles entropies} et voit son efficacité diminuer avec l'augmentation du désordre.
+    \item \textbf{Merge Sort reste stable} : Son comportement ne change pas en fonction de l’entropie.
+    \item \textbf{Heap Sort est imprévisible} : Il varie en fonction de l’entropie, mais sans tendance claire.
+\end{itemize}
+\end{itemize}       
+
+    \item \textbf{Accès mémoire — Figure 11}
+    \begin{itemize}
+      \item \textbf{Bubble Sort}  
+    \begin{itemize}
+        \item Présente un nombre d'accès mémoire nettement plus élevé que les autres algorithmes.  
+        \item Augmente progressivement avec l’entropie, ce qui indique qu'il est particulièrement inefficace lorsque le désordre croît.  
+        \item Son comportement confirme sa complexité élevée en termes d’échanges de données.
+    \end{itemize}
+    
+    \item \textbf{Selection Sort}  
+    \begin{itemize}
+        \item Son nombre d'accès mémoire est constant, quelle que soit l'entropie.  
+        \item Cela s’explique par son fonctionnement : il effectue toujours le même nombre d'opérations de sélection et d’échange.  
+    \end{itemize}
+    
+    \item \textbf{Heap Sort, Merge Sort et Bucket Sort}  
+    \begin{itemize}
+        \item Ils ont des accès mémoire très faibles et quasi constants, quel que soit le niveau de désordre.  
+        \item Cela confirme leur efficacité en termes de gestion de la mémoire, indépendamment de l'entropie.  
+    \end{itemize}
+    
+    \item \textbf{Conclusion}  
+    \begin{itemize}
+        \item Bubble Sort est le plus inefficace en termes d’accès mémoire, surtout lorsque l’entropie est élevée.  
+        \item Selection Sort est stable mais toujours sous-optimal en mémoire, indépendamment de l'entropie.  
+    \end{itemize}
+\end{itemize}
+
+
+
+\newpage
+\newpage           
+\section{Conclusion}     
+\begin{}
+\subsection {Récapitulatif de la problématique et de la réalisation}
+
+Cette étude a cherché à analyser les performances des algorithmes de tri en fonction de certaines caractéristiques des données. La problématique initiale visait à comprendre comment le niveau de désordre, la taille des données et l’entropie de Shannon influencent les critères de performance des algorithmes de tri, à savoir : le temps d’exécution, le nombre de comparaisons effectuées et les accès mémoire.
+
+Pour répondre à cette problématique, une démarche expérimentale a été mise en place, structurée autour des étapes suivantes :
+\begin{itemize}
+    \item Génération de jeux de données avec des tailles variables ;
+    \item Application de différents niveaux de désordre sur les listes (listes triées, partiellement triées, ou totalement mélangées) ;
+    \item Génération de listes avec des taux d'entropie de Shannon ;
+    \item Implémentation et exécution de cinq algorithmes de tri : Bubble Sort, selection Sort, Heap Sort, Merge Sort, et Bucket Sort ;
+    \item Évaluation des performances de chaque algorithme selon trois indicateurs : temps d’exécution, nombre de comparaisons, et nombre d’accès mémoire ;
+    \item Visualisation et interprétation des résultats à l’aide de graphiques, permettant de comparer le comportement des algorithmes.
+\end{itemize}
+
+Cette approche a permis d'observer de manière concrète l'influence des facteurs structurels des données sur l'efficacité des algorithmes de tri, et d’identifier les contextes dans lesquels chaque algorithme est le plus adapté.
+
+\newpage
+\subsection{Récapitulatif des résultats}
+\begin{table}[h!]
+\centering
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|p{3.2cm}|p{3.8cm}|p{3.8cm}|p{3.8cm}|}
+\hline
+\textbf{Algorithme} & \textbf{Temps d'exécution} & \textbf{Nombre de comparaisons} & \textbf{Accès mémoire} \\
+\hline
+\textbf{Bubble Sort} & Le plus lent, temps d'exécution croît de manière quadratique avec la taille, le désordre et l’entropie & Très élevé, croît quadratiquement avec la taille des données, le désordre et l'entropie & Très élevé, augmente exponentiellement avec la taille données, le désordre et l’entropie \\
+\hline
+\textbf{Selection Sort} & Temps d'exécution lent, croît quadratiquement avec la taille des données & Très élevé, croît quadratiquement avec la taille des données & Relativement élevé, mais légèrement plus rapide que Bubble Sort \\
+\hline
+\textbf{Merge Sort} & Temps d'exécution stable et rapide, peu affecté par la taille ou l'entropie & Nombre de comparaisons faible et stable, peu influencé par le désordre & Relativement faible, stable même avec des tailles de données élevées \\
+\hline
+\textbf{Heap Sort} & Temps d'exécution très stable, efficace même avec de grandes tailles de données & Nombre de comparaisons faible, presque linéaire avec la taille des données, peu influencé par l’entropie & Très faible, très efficace, peu affecté par le désordre et l’entropie \\
+\hline
+\textbf{Bucket Sort} & Très bon temps d'exécution, surtout avec un fort désordre et une grande entropie & Nombre de comparaisons faible, très stable et indépendant du désordre & Très faible, reste stable même avec un grand nombre de données \\
+\hline
+\end{tabular}
+\caption{Synthèse des résultats selon les critères : temps, comparaisons, mémoire.}
+\end{table}
+
+\\
+\subsection{Propositions d’améliorations}
+Bien que l’expérimentation ait permis de comparer efficacement plusieurs algorithmes de tri sur différentes configurations de listes d’entiers, certaines améliorations pourraient enrichir cette étude.
+
+\begin{itemize}
+    \item \textbf{Ajouter d'autres algorithmes} comme Radix ou Tim Sort pour compléter la comparaison.
+    
+    \item \textbf{Tester d'autres types de données} comme les nombres flottants ou les chaînes de caractères, pour analyser si le type de données influence les performances des algorithmes.
+    \item \textbf{Étendre l’expérimentation} à des tailles de données beaucoup plus grandes pour mieux observer les limites de chaque algorithme.
+\end{itemize}
+
+
+
+
+
+
+
+
+
+\end{document}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}
